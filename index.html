@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGIE nature · Paysagiste à Saint-Malô-du-Bois</title>
+<meta name="claude:search" content="Site vitrine d’une entreprise de paysagisme : page d’accueil de liens façon Taplink avec boutons d’appel et de mail, et galerie des chantiers avec filtres et photos avant/après.">
+<meta name="description" content="AGIE nature : aménagement paysager, maçonnerie paysagère et entretien d'espaces verts en Vendée. Particuliers et entreprises.">
+<meta property="og:title" content="AGIE nature · Aménagement paysager et entretien">
+<meta property="og:image" content="photos/piscine-apres-2.jpg">
+<link rel="icon" href="photos/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="banniere" id="banniere"></div>
+<main class="wrap">
+  <img class="logo" id="logo" alt="AGIE nature">
+  <h1 id="nom"></h1>
+  <p class="slogan" id="slogan"></p>
+  <p class="public" id="pub"></p>
+  <div class="pile">
+    <a class="btn principal" href="realisations.html" id="btnReal"></a>
+    <div id="poles" class="pile" style="margin-top:0"></div>
+  </div>
+  <figure class="camion" id="camion"></figure>
+  <div class="reseaux" id="reseaux"></div>
+  <div class="infos" id="infos"></div>
+  <footer id="pied"></footer>
+</main>
+<script src="icones.js"></script>
+<script src="config.js"></script>
+<script>
+const s = SITE;
+banniere.style.backgroundImage = `url(${s.banniere})`;
+logo.src = s.logo; nom.textContent = s.nom; slogan.textContent = s.slogan; pub.textContent = s.public;
+btnReal.innerHTML = I.photo + 'Voir nos réalisations';
+poles.innerHTML = s.poles.map(p => `
+  <section class="pole">
+    <h2>${p.titre}</h2>
+    <p class="qui">${p.contact} · ${p.affichage}</p>
+    <div class="duo">
+      <a class="btn petit" href="tel:${p.telephone}">${I.tel}Appeler</a>
+      <a class="btn petit" href="mailto:${p.email}?subject=${encodeURIComponent('Demande de devis')}">${I.mail}Devis par mail</a>
+    </div>
+    <details><summary>Voir les prestations</summary><ul>${p.prestations.map(x => `<li>${x}</li>`).join('')}</ul></details>
+  </section>`).join('');
+reseaux.innerHTML = [[s.instagram, I.insta, 'Instagram'], [s.facebook, I.fb, 'Facebook'], [s.tiktok, I.tt, 'TikTok'], [s.avisGoogle, I.etoile, 'Avis Google']]
+  .filter(r => r[0]).map(([h, ic, t]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="${t}" title="${t}">${ic}</a>`).join('');
+infos.innerHTML = `
+  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.adresse)}" target="_blank" rel="noopener">${I.lieu}${s.adresse}</a>
+  <span>${I.heure}${s.horaires}</span>`;
+camion.innerHTML = s.camion ? `<img src="${s.camion}" alt="Le camion ${s.nom}" loading="lazy"><figcaption>${s.nom}, à votre service en Vendée</figcaption>` : '';
+pied.textContent = `© ${new Date().getFullYear()} ${s.nom} · SIRET ${s.siret}`;
+</script>
+</body>
+</html>

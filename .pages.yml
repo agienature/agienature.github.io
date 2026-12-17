@@ -1,0 +1,40 @@
+# Configuration de Pages CMS (https://pagescms.org)
+# Permet d'ajouter des chantiers et des photos sans toucher au code.
+media:
+  input: photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: chantiers
+    label: Réalisations
+    type: file
+    path: data/chantiers.json
+    list: true
+    fields:
+      - name: titre
+        label: Titre du chantier
+        type: string
+        required: true
+        description: "Exemple : Création d'une terrasse en bois"
+      - name: categorie
+        label: Catégorie (sert aux filtres)
+        type: select
+        required: true
+        options:
+          values: [Création, Maçonnerie, Clôtures, Entretien, Élagage, Arrachage]
+      - name: photos
+        label: Photos (dans l'ordre, la dernière sert de couverture)
+        type: object
+        list: true
+        required: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: etape
+            label: Étiquette (facultatif)
+            type: string
+            description: "Avant, Pendant ou Après. Laisser vide si ce n'est pas un avant/après."

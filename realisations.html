@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nos réalisations · AGIE nature</title>
+<meta name="claude:search" content="Site vitrine d’une entreprise de paysagisme : page d’accueil de liens façon Taplink avec boutons d’appel et de mail, et galerie des chantiers avec filtres et photos avant/après.">
+<meta name="description" content="Réalisations d'AGIE nature : massifs, allées, pelouses, clôtures, élagage et entretien de jardins en Vendée.">
+<link rel="icon" href="photos/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a href="index.html" id="retour"></a><img id="logoTop" alt="AGIE nature"></header>
+<main class="galerie">
+  <h1>Nos réalisations</h1>
+  <p class="intro">Avant, pendant, après : nos chantiers en images.</p>
+  <div class="filtres" id="filtres"></div>
+  <div class="grille" id="grille"></div>
+  <div class="cta">
+    <p>Un projet pour votre jardin ?</p>
+    <div class="pile" id="contacts" style="margin-top:0"></div>
+  </div>
+</main>
+<div class="lb" id="lb">
+  <button class="fermer" aria-label="Fermer">×</button>
+  <span class="etape" id="lbEtape"></span>
+  <img id="lbImg" alt="">
+  <h3 id="lbTitre"></h3>
+  <div class="points" id="lbPoints"></div>
+  <button class="prec" aria-label="Photo précédente">‹</button>
+  <button class="suiv" aria-label="Photo suivante">›</button>
+</div>
+<script src="icones.js"></script>
+<script src="config.js"></script>
+<script>
+retour.innerHTML = I.retour + 'Accueil';
+logoTop.src = SITE.logo;
+contacts.innerHTML = SITE.poles.map(p =>
+  `<a class="btn" href="tel:${p.telephone}">${I.tel}${p.titre.split(' et ')[0].split(',')[0]} · ${p.contact.split(' ')[0]}</a>`).join('');
+
+let CHANTIERS = [], filtre = 'Tout';
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grand = img => String(img || '').replace(/^\//, '');
+const mini = img => grand(img).replace(/([^/]+)$/, 'mini/$1');
+
+function initFiltres() {
+  const cats = ['Tout', ...new Set(CHANTIERS.map(c => c.categorie).filter(Boolean))];
+  filtres.innerHTML = cats.map(c => `<button class="${c === filtre ? 'actif' : ''}">${esc(c)}</button>`).join('');
+}
+filtres.onclick = e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  filtre = e.target.textContent;
+  [...filtres.children].forEach(b => b.classList.toggle('actif', b === e.target));
+  afficher();
+};
+
+function badge(c) {
+  const e = c.photos.map(p => (p.etape || '').toLowerCase());
+  const estApres = x => x.includes('après') || x.includes('apres') || x.includes('résultat') || x.includes('plus tard');
+  const avant = e.some(x => x.startsWith('avant')), apres = e.some(estApres);
+  const pendant = e.some(x => x && !x.startsWith('avant') && !estApres(x));
+  if (avant && pendant && apres) return 'Avant · Pendant · Après';
+  if (avant && apres) return 'Avant / Après';
+  if (pendant && apres) return 'Pendant / Après';
+  return '';
+}
+function afficher() {
+  const liste = CHANTIERS.map((c, i) => [c, i]).filter(([c]) => filtre === 'Tout' || c.categorie === filtre);
+  grille.innerHTML = liste.map(([c, i]) => {
+    const couv = c.photos[c.photos.length - 1].image, b = badge(c);
+    return `<button class="carte" data-i="${i}">
+      <div class="img"><img src="${esc(mini(couv))}" data-grand="${esc(grand(couv))}" alt="${esc(c.titre)}" loading="lazy">
+        ${b ? `<span class="badge">${b}</span>` : ''}
+        ${c.photos.length > 1 ? `<span class="nb">${c.photos.length} photos</span>` : ''}</div>
+      <div class="txt"><span class="cat">${esc(c.categorie)}</span><h3>${esc(c.titre)}</h3></div></button>`;
+  }).join('');
+  // Si la miniature n'existe pas encore, on affiche la grande photo
+  grille.querySelectorAll('img').forEach(im => im.onerror = () => { im.onerror = null; im.src = im.dataset.grand; });
+}
+grille.onclick = e => { const c = e.target.closest('.carte'); if (c) ouvrir(+c.dataset.i, 0); };
+
+let ch, idx;
+function ouvrir(i, j) {
+  ch = CHANTIERS[i]; idx = (j + ch.photos.length) % ch.photos.length;
+  const { image, etape } = ch.photos[idx];
+  lbImg.src = grand(image); lbImg.alt = ch.titre + (etape ? ' : ' + etape : '');
+  lbEtape.textContent = etape || ''; lbTitre.textContent = ch.titre;
+  lbPoints.innerHTML = ch.photos.map((_, k) => `<span class="${k === idx ? 'on' : ''}"></span>`).join('');
+  lb.classList.toggle('seule', ch.photos.length < 2);
+  lb.classList.add('ouvert'); document.body.style.overflow = 'hidden';
+}
+const fermer = () => { lb.classList.remove('ouvert'); document.body.style.overflow = ''; };
+const nav = d => ouvrir(CHANTIERS.indexOf(ch), idx + d);
+lb.querySelector('.fermer').onclick = fermer;
+lb.querySelector('.prec').onclick = () => nav(-1);
+lb.querySelector('.suiv').onclick = () => nav(1);
+lb.onclick = e => { if (e.target === lb) fermer(); };
+document.onkeydown = e => { if (!lb.classList.contains('ouvert')) return;
+  if (e.key === 'Escape') fermer(); if (e.key === 'ArrowLeft') nav(-1); if (e.key === 'ArrowRight') nav(1); };
+let x0; lb.ontouchstart = e => x0 = e.touches[0].clientX;
+lb.ontouchend = e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50 && ch.photos.length > 1) nav(d < 0 ? 1 : -1); };
+
+fetch('data/chantiers.json', { cache: 'no-cache' })
+  .then(r => r.json())
+  .then(d => {
+    CHANTIERS = (Array.isArray(d) ? d : []).filter(c => c && c.titre && Array.isArray(c.photos) && c.photos.some(p => p && p.image))
+      .map(c => ({ ...c, photos: c.photos.filter(p => p && p.image) }));
+    initFiltres(); afficher();
+  })
+  .catch(() => { grille.innerHTML = '<p>Impossible de charger les réalisations pour le moment.</p>'; });
+</script>
+</body>
+</html>

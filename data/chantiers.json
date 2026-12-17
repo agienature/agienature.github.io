@@ -1,0 +1,226 @@
+[
+  {
+    "titre": "Création de massifs autour d'une piscine",
+    "categorie": "Création",
+    "photos": [
+      {
+        "image": "/photos/piscine-avant.jpg",
+        "etape": "Avant"
+      },
+      {
+        "image": "/photos/piscine-apres-1.jpg",
+        "etape": "Après"
+      },
+      {
+        "image": "/photos/piscine-apres-2.jpg",
+        "etape": "Après"
+      },
+      {
+        "image": "/photos/piscine-apres-3.jpg",
+        "etape": "Quelques semaines plus tard"
+      },
+      {
+        "image": "/photos/piscine-apres-4.jpg",
+        "etape": "Quelques semaines plus tard"
+      }
+    ]
+  },
+  {
+    "titre": "Allée en béton désactivé le long de la maison",
+    "categorie": "Maçonnerie",
+    "photos": [
+      {
+        "image": "/photos/allee-avant.jpg",
+        "etape": "Avant"
+      },
+      {
+        "image": "/photos/allee-detail.jpg",
+        "etape": "Après, finition bordure"
+      },
+      {
+        "image": "/photos/allee-apres.jpg",
+        "etape": "Après"
+      }
+    ]
+  },
+  {
+    "titre": "Muret en pierre et massif d'entrée",
+    "categorie": "Création",
+    "photos": [
+      {
+        "image": "/photos/muret-avant.jpg",
+        "etape": "Avant"
+      },
+      {
+        "image": "/photos/muret-apres.jpg",
+        "etape": "Après"
+      }
+    ]
+  },
+  {
+    "titre": "Création d'une pelouse",
+    "categorie": "Création",
+    "photos": [
+      {
+        "image": "/photos/pelouse-avant.jpg",
+        "etape": "Avant"
+      },
+      {
+        "image": "/photos/pelouse-preparation.jpg",
+        "etape": "Préparation du sol"
+      },
+      {
+        "image": "/photos/pelouse-levee.jpg",
+        "etape": "Levée du gazon"
+      },
+      {
+        "image": "/photos/pelouse-resultat.jpg",
+        "etape": "Résultat"
+      }
+    ]
+  },
+  {
+    "titre": "Terrassement d'une place de parking",
+    "categorie": "Maçonnerie",
+    "photos": [
+      {
+        "image": "/photos/parking-terrassement-1.jpg",
+        "etape": "Terrassement"
+      },
+      {
+        "image": "/photos/parking-terrassement-2.jpg",
+        "etape": "Terrassement"
+      },
+      {
+        "image": "/photos/parking-apres-2.jpg",
+        "etape": "Après"
+      },
+      {
+        "image": "/photos/parking-apres-1.jpg",
+        "etape": "Après"
+      }
+    ]
+  },
+  {
+    "titre": "Pose de clôture",
+    "categorie": "Clôtures",
+    "photos": [
+      {
+        "image": "/photos/cloture-avant-apres.jpg",
+        "etape": "Avant (en haut) / Après (en bas)"
+      }
+    ]
+  },
+  {
+    "titre": "Claustra en Corten",
+    "categorie": "Clôtures",
+    "photos": [
+      {
+        "image": "/photos/brise-vue-metal.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Bac en Corten sur mesure",
+    "categorie": "Création",
+    "photos": [
+      {
+        "image": "/photos/bac-acier.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Élagage d'un eucalyptus",
+    "categorie": "Élagage",
+    "photos": [
+      {
+        "image": "/photos/elagage-eucalyptus.jpg",
+        "etape": "Intervention en hauteur"
+      }
+    ]
+  },
+  {
+    "titre": "Taille d'arbre",
+    "categorie": "Élagage",
+    "photos": [
+      {
+        "image": "/photos/taille-arbre.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Entretien d'un jardin avec piscine",
+    "categorie": "Entretien",
+    "photos": [
+      {
+        "image": "/photos/entretien-piscine-1.jpg",
+        "etape": ""
+      },
+      {
+        "image": "/photos/entretien-piscine-2.jpg",
+        "etape": ""
+      },
+      {
+        "image": "/photos/entretien-piscine-3.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Taille de topiaires",
+    "categorie": "Entretien",
+    "photos": [
+      {
+        "image": "/photos/taille-topiaires.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Tonte et taille de haies",
+    "categorie": "Entretien",
+    "photos": [
+      {
+        "image": "/photos/tonte-haies.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Taille de haies",
+    "categorie": "Entretien",
+    "photos": [
+      {
+        "image": "/photos/taille-haies.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Entretien de massifs",
+    "categorie": "Entretien",
+    "photos": [
+      {
+        "image": "/photos/entretien-massifs.jpg",
+        "etape": ""
+      }
+    ]
+  },
+  {
+    "titre": "Entretien d'une entrée paysagère",
+    "categorie": "Entretien",
+    "photos": [
+      {
+        "image": "/photos/entretien-entree.jpg",
+        "etape": ""
+      },
+      {
+        "image": "/photos/entretien-entree-2.jpg",
+        "etape": ""
+      }
+    ]
+  }
+]
