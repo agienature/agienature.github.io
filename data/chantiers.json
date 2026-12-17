@@ -210,5 +210,17 @@
         "image": "/photos/entretien-entree-2.jpg"
       }
     ]
+  },
+  {
+    "titre": "Emmarchement en Corten ",
+    "categorie": "Création",
+    "photos": [
+      {
+        "image": "/photos/cayola-2.jpg"
+      },
+      {
+        "image": "/photos/cayola.jpg"
+      }
+    ]
   }
 ]
