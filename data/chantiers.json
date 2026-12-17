@@ -58,7 +58,7 @@
     ]
   },
   {
-    "titre": "Création d'une pelouse",
+    "titre": "Création d'un gazon",
     "categorie": "Création",
     "photos": [
       {
@@ -80,8 +80,8 @@
     ]
   },
   {
-    "titre": "Terrassement d'une place de parking",
-    "categorie": "Maçonnerie",
+    "titre": "Création de place de parking",
+    "categorie": "Création",
     "photos": [
       {
         "image": "/photos/parking-terrassement-1.jpg",
@@ -102,8 +102,8 @@
     ]
   },
   {
-    "titre": "Pose de clôture",
-    "categorie": "Clôtures",
+    "titre": "Entretien du jardin",
+    "categorie": "Entretien",
     "photos": [
       {
         "image": "/photos/cloture-avant-apres.jpg",
@@ -182,7 +182,7 @@
     ]
   },
   {
-    "titre": "Taille de haies",
+    "titre": "Taille de haie",
     "categorie": "Entretien",
     "photos": [
       {
