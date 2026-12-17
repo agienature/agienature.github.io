@@ -27,7 +27,7 @@
   },
   {
     "titre": "Allée en béton désactivé le long de la maison",
-    "categorie": "Maçonnerie",
+    "categorie": "Création",
     "photos": [
       {
         "image": "/photos/allee-avant.jpg",
@@ -44,7 +44,7 @@
     ]
   },
   {
-    "titre": "Muret en pierre et massif d'entrée",
+    "titre": "Réaménagement du massif d'entrée",
     "categorie": "Création",
     "photos": [
       {
@@ -116,8 +116,7 @@
     "categorie": "Clôtures",
     "photos": [
       {
-        "image": "/photos/brise-vue-metal.jpg",
-        "etape": ""
+        "image": "/photos/brise-vue-metal.jpg"
       }
     ]
   },
@@ -126,8 +125,7 @@
     "categorie": "Création",
     "photos": [
       {
-        "image": "/photos/bac-acier.jpg",
-        "etape": ""
+        "image": "/photos/bac-acier.jpg"
       }
     ]
   },
@@ -146,8 +144,7 @@
     "categorie": "Élagage",
     "photos": [
       {
-        "image": "/photos/taille-arbre.jpg",
-        "etape": ""
+        "image": "/photos/taille-arbre.jpg"
       }
     ]
   },
@@ -156,16 +153,13 @@
     "categorie": "Entretien",
     "photos": [
       {
-        "image": "/photos/entretien-piscine-1.jpg",
-        "etape": ""
+        "image": "/photos/entretien-piscine-1.jpg"
       },
       {
-        "image": "/photos/entretien-piscine-2.jpg",
-        "etape": ""
+        "image": "/photos/entretien-piscine-2.jpg"
       },
       {
-        "image": "/photos/entretien-piscine-3.jpg",
-        "etape": ""
+        "image": "/photos/entretien-piscine-3.jpg"
       }
     ]
   },
@@ -174,8 +168,7 @@
     "categorie": "Entretien",
     "photos": [
       {
-        "image": "/photos/taille-topiaires.jpg",
-        "etape": ""
+        "image": "/photos/taille-topiaires.jpg"
       }
     ]
   },
@@ -184,8 +177,7 @@
     "categorie": "Entretien",
     "photos": [
       {
-        "image": "/photos/tonte-haies.jpg",
-        "etape": ""
+        "image": "/photos/tonte-haies.jpg"
       }
     ]
   },
@@ -194,8 +186,7 @@
     "categorie": "Entretien",
     "photos": [
       {
-        "image": "/photos/taille-haies.jpg",
-        "etape": ""
+        "image": "/photos/taille-haies.jpg"
       }
     ]
   },
@@ -204,8 +195,7 @@
     "categorie": "Entretien",
     "photos": [
       {
-        "image": "/photos/entretien-massifs.jpg",
-        "etape": ""
+        "image": "/photos/entretien-massifs.jpg"
       }
     ]
   },
@@ -214,12 +204,10 @@
     "categorie": "Entretien",
     "photos": [
       {
-        "image": "/photos/entretien-entree.jpg",
-        "etape": ""
+        "image": "/photos/entretien-entree.jpg"
       },
       {
-        "image": "/photos/entretien-entree-2.jpg",
-        "etape": ""
+        "image": "/photos/entretien-entree-2.jpg"
       }
     ]
   }
